@@ -1,0 +1,10 @@
+# Netlify configuration file
+# This tells Netlify to publish the static premium frontend dashboard
+
+[build]
+  publish = "frontend"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

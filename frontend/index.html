@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bajaj Health Dev Challenge | Dheer Panchal</title>
+    <meta name="description" content="A beautiful and responsive interface for the Bajaj Finserv Health Dev Challenge REST API.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decorations">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <header class="app-header">
+        <div class="container header-container">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Bajaj <span>Health</span></h1>
+                    <p class="subtitle">Dev Challenge API Portal</p>
+                </div>
+            </div>
+            <div class="user-badge">
+                <i class="fa-solid fa-user-shield"></i>
+                <span>Roll: 0827CI231035</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main container">
+        <!-- Input Section -->
+        <section class="card input-section" id="input-card">
+            <div class="card-header">
+                <div class="header-title">
+                    <i class="fa-solid fa-code"></i>
+                    <h2>Input JSON Data</h2>
+                </div>
+                <span class="badge info-badge">POST /bfhl</span>
+            </div>
+            <div class="card-body">
+                <p class="helper-text">Enter the JSON array to be processed by the Spring Boot REST API. Ensure the format matches the example below.</p>
+                
+                <div class="textarea-wrapper">
+                    <textarea id="json-input" placeholder='{ "data": ["A", "1", "33", "d", "@", "24", "special"] }' spellcheck="false">{
+  "data": [
+    "M", "1", "2", "3", "a", "b", "c", "@", "#", "99", "88", "xyz", "!", "4"
+  ]
+}</textarea>
+                    <button class="format-btn" id="format-json-btn" title="Format JSON">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Format
+                    </button>
+                </div>
+
+                <div class="error-container hidden" id="json-error">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="error-message">Invalid JSON format</span>
+                </div>
+
+                <div class="api-selector-group">
+                    <label for="api-url-input">API Endpoint URL:</label>
+                    <div class="api-url-wrapper">
+                        <input type="text" id="api-url-input" value="http://localhost:8080/bfhl" placeholder="Enter API endpoint URL">
+                        <button class="btn btn-secondary" id="reset-api-url" title="Reset to Localhost">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button class="btn btn-primary" id="submit-btn">
+                        <span class="btn-text">Process Array</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span class="spinner hidden" id="submit-spinner"></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Response Section (Initially Hidden) -->
+        <section class="card response-section hidden" id="response-card">
+            <div class="card-header">
+                <div class="header-title">
+                    <i class="fa-solid fa-square-poll-horizontal"></i>
+                    <h2>API Response</h2>
+                </div>
+                <div class="response-status-badge success" id="status-badge">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Success 200 OK</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- User Metadata Banner -->
+                <div class="metadata-banner">
+                    <div class="meta-item">
+                        <span class="meta-label">User ID</span>
+                        <span class="meta-val" id="res-user-id">-</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Email</span>
+                        <span class="meta-val" id="res-email">-</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Roll Number</span>
+                        <span class="meta-val" id="res-roll">-</span>
+                    </div>
+                </div>
+
+                <!-- Custom Calculations Banner -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon sum-icon">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <div class="metric-details">
+                            <h3>Sum of Numbers</h3>
+                            <p class="metric-value" id="res-sum">0</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon string-icon">
+                            <i class="fa-solid fa-arrow-rotate-left"></i>
+                        </div>
+                        <div class="metric-details">
+                            <h3>Alternating Caps Reverse</h3>
+                            <p class="metric-value code-font" id="res-alternating">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Dropdown & Results -->
+                <div class="filter-area">
+                    <label class="filter-label">
+                        <i class="fa-solid fa-filter"></i>
+                        Filter Displayed Lists:
+                    </label>
+                    <div class="filter-chips" id="filter-chips-container">
+                        <button class="chip active" data-filter="evenNumbers">
+                            <i class="fa-solid fa-check"></i> Even Numbers
+                        </button>
+                        <button class="chip active" data-filter="oddNumbers">
+                            <i class="fa-solid fa-check"></i> Odd Numbers
+                        </button>
+                        <button class="chip active" data-filter="alphabets">
+                            <i class="fa-solid fa-check"></i> Alphabets
+                        </button>
+                        <button class="chip active" data-filter="specialCharacters">
+                            <i class="fa-solid fa-check"></i> Special Characters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Display Lists -->
+                <div class="results-display-container">
+                    <div class="list-display-box" id="box-evenNumbers">
+                        <h4><span class="color-dot dot-even"></span> Even Numbers</h4>
+                        <div class="items-flex" id="items-evenNumbers"></div>
+                    </div>
+                    <div class="list-display-box" id="box-oddNumbers">
+                        <h4><span class="color-dot dot-odd"></span> Odd Numbers</h4>
+                        <div class="items-flex" id="items-oddNumbers"></div>
+                    </div>
+                    <div class="list-display-box" id="box-alphabets">
+                        <h4><span class="color-dot dot-alpha"></span> Alphabets</h4>
+                        <div class="items-flex" id="items-alphabets"></div>
+                    </div>
+                    <div class="list-display-box" id="box-specialCharacters">
+                        <h4><span class="color-dot dot-special"></span> Special Characters</h4>
+                        <div class="items-flex" id="items-specialCharacters"></div>
+                    </div>
+                </div>
+
+                <!-- Raw JSON Accordion -->
+                <div class="raw-json-accordion">
+                    <button class="accordion-header" id="raw-json-toggle">
+                        <span><i class="fa-solid fa-brackets-curly"></i> View Raw Response JSON</span>
+                        <i class="fa-solid fa-chevron-down arrow"></i>
+                    </button>
+                    <div class="accordion-content hidden" id="raw-json-content">
+                        <pre><code id="raw-json-output"></code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Built with <i class="fa-solid fa-heart" style="color: #ff4757;"></i> for Bajaj Finserv Health | Designed by Dheer Panchal</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

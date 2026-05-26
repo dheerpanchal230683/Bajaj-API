@@ -1,0 +1,120 @@
+{
+	"info": {
+		"_postman_id": "4b68e928-86d1-447a-8fbb-7c4cd71d1822",
+		"name": "Bajaj Finserv Health Challenge",
+		"description": "Postman Collection for testing the Spring Boot /bfhl endpoint.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "POST /bfhl - Successful Request",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"data\": [\n    \"M\", \"1\", \"2\", \"3\", \"a\", \"b\", \"c\", \"@\", \"#\", \"99\", \"88\", \"xyz\", \"!\", \"4\"\n  ]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/bfhl",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"bfhl"
+					]
+				},
+				"description": "Sends a valid array of mixed elements. Expects 200 OK with categorized fields and calculations."
+			},
+			"response": []
+		},
+		{
+			"name": "POST /bfhl - Null Data Validation Error",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"data\": null\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/bfhl",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"bfhl"
+					]
+				},
+				"description": "Sends an input with null data. Expects 400 Bad Request with error validation message."
+			},
+			"response": []
+		},
+		{
+			"name": "POST /bfhl - Empty Body Validation Error",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/bfhl",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"bfhl"
+					]
+				},
+				"description": "Sends an empty JSON object. Expects 400 Bad Request."
+			},
+			"response": []
+		},
+		{
+			"name": "GET /bfhl - Get Operation Code",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/bfhl",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"bfhl"
+					]
+				},
+				"description": "Retrieve the hardcoded operation code."
+			},
+			"response": []
+		}
+	]
+}
